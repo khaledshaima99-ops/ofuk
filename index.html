@@ -1,0 +1,773 @@
+<!doctype html>
+<html lang="ar" id="htmlTag">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة أُفق - علمٌ نافع… وقيمٌ راسخة</title>
+    <!--style حدود الجدول وتنسيق الصفحة -->
+    <style>
+        /* خط مريح وألوان خلفية ناعمة */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f0fa 100%);
+            color: rgb(44, 62, 80);
+            line-height: 1.8;
+            padding: 0 40px 20px 40px;
+            margin: 0;
+        }
+
+        /* Selector باستخدام ID للعنوان الرئيسي (البند 14) */
+        #main-title,
+        #main-title-en {
+            color: #0b4d75;
+            font-size: 28px;
+            letter-spacing: 0.5px;
+            margin-bottom: 15px;
+        }
+
+        /* العناوين الفرعية (Selector على أكثر من عنصر معاً) */
+        h2,
+        h3 {
+            color: #1a6d9e;
+            border-right: 4px solid #f39c12;
+            padding-right: 12px;
+            margin-top: 25px;
+        }
+
+        /* ضبط حدود العناوين في القسم الإنجليزي */
+        #en-section h2,
+        #en-section h3 {
+            border-right: none;
+            border-left: 4px solid #f39c12;
+            padding-right: 0;
+            padding-left: 12px;
+        }
+
+        /* بطاقة الشعار */
+        img[src*="logo"] {
+            border-radius: 18px;
+            box-shadow: 0 8px 20px rgba(11, 77, 117, 0.15);
+            transition: transform 0.3s ease;
+        }
+
+        img[src*="logo"]:hover {
+            transform: scale(1.03);
+        }
+
+        /* الخطوط الفاصلة */
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #b0d4ec, transparent);
+            margin: 30px 0;
+        }
+
+        /* القوائم المرتبة وغير المرتبة */
+        ol,
+        ul {
+            background: #ffffff;
+            padding: 20px 40px;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+            max-width: 600px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            color: #34495e;
+        }
+
+        /* مشغلات الوسائط (الفيديو والصوت) */
+        video,
+        audio {
+            border-radius: 14px;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+            background: #ffffff;
+        }
+
+        /* جدول المواعيد والحلقات */
+        table,
+        th,
+        td {
+            border: 1px solid #90caf9;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            max-width: 650px;
+            background: #ffffff;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+            margin-top: 15px;
+        }
+
+        caption {
+            font-weight: bold;
+            color: #0b4d75;
+            margin-bottom: 10px;
+            font-size: 16px;
+        }
+
+        th {
+            background-color: #0b4d75;
+            color: #ffffff;
+            padding: 12px 16px;
+            font-size: 15px;
+        }
+
+        td {
+            padding: 12px 16px;
+            text-align: center;
+        }
+
+        tr:nth-child(even) {
+            background-color: #f8fbfe;
+        }
+
+        tr:hover {
+            background-color: #eef6fc;
+        }
+
+        /* أيقونات الاجتماعات داخل الجدول */
+        table img {
+            border-radius: 6px;
+            transition: transform 0.2s ease;
+        }
+
+        table img:hover {
+            transform: scale(1.2);
+        }
+
+        /* الروابط التشعبية كأزرار أنيقة */
+        a {
+            color: #0b4d75;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.2s ease;
+        }
+
+        a:hover {
+            color: #e67e22;
+            text-decoration: underline;
+        }
+
+        /* 1. المستطيل الأصفر العلوي (position: static + Box Model) */
+        .static-box {
+            position: static;
+            color: #0b4d75;
+            background-color: #fdf3d0;
+            padding: 12px 25px;
+            border: 2px solid #e8cd78;
+            border-radius: 12px;
+            margin: 15px auto;
+            width: fit-content;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+        }
+
+        .static-box h2 {
+            border-right: none !important;
+            border-left: none !important;
+            padding: 0 !important;
+            margin: 0;
+        }
+
+        /* 2. شارة الهدية المجانية  (position: absolute) - أسفل الشريط الأزرق */
+        .absolute-box {
+            position: absolute;
+            top: 75px;
+            left: 25px;
+            background-color: #e3f2fd;
+            color: #0b4d75;
+            padding: 8px 14px;
+            border: 2px solid #0b4d75;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: bold;
+            box-shadow: 0 4px 12px rgba(11, 77, 117, 0.12);
+        }
+
+        /* 3. زر سجل طفلك الآن بالأخضر الفاتح الهادي (position: fixed) */
+        .fixed-box {
+            position: fixed;
+            bottom: 20px;
+            left: 25px;
+            background-color: #e8f5e9;
+            padding: 10px 20px;
+            border: 2px solid #81c784;
+            border-radius: 25px;
+            box-shadow: 0 4px 12px rgba(11, 77, 117, 0.12);
+            z-index: 999;
+        }
+
+        .fixed-box a {
+            color: #0b4d75;
+            text-decoration: none;
+        }
+
+        .fixed-box a:hover {
+            color: #2e7d32;
+        }
+
+        /* شريط التنقل المثبت أعلى الصفحة (البند 12) */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: #0b4d75;
+            padding: 12px 20px;
+            margin: 0 -40px 20px -40px;
+            text-align: center;
+            border-radius: 0 0 12px 12px;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: #ffffff;
+            margin: 0 12px;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #E8CD78;
+        }
+
+        /* زر تبديل اللغة للبونص */
+        #lang-toggle {
+            background-color: #fdf3d0;
+            color: #0b4d75;
+            border: 2px solid #E8CD78;
+            padding: 4px 12px;
+            border-radius: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+
+        #lang-toggle:hover {
+            background-color: #E8CD78;
+        }
+
+        /* الوضع الافتراضي (العربية): إخفاء الإنجليزية */
+        .lang-en {
+            display: none;
+        }
+
+        /* عند تفعيل الوضع الإنجليزي: إخفاء العربية وإظهار الإنجليزية */
+        body.en-mode .lang-ar {
+            display: none;
+        }
+
+        body.en-mode .lang-en {
+            display: inline;
+        }
+
+        /* تذييل الصفحة وحقوق الطبع والنشر */
+        footer {
+            background-color: #0b4d75;
+            color: #ffffff;
+            text-align: center;
+            padding: 15px 10px;
+            margin-top: 35px;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: #E8CD78;
+            font-weight: bold;
+        }
+
+        /* جعل الصور والفيديو والجداول مرنة على جميع الشاشات */
+        img,
+        video {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* تنسيقات خاصة بشاشة الهاتف (أقل من 600 بكسل) */
+        @media (max-width: 600px) {
+            body {
+                padding: 0 12px 20px 12px;
+            }
+
+            nav {
+                margin: 0 -12px 15px -12px;
+                padding: 10px 5px;
+            }
+
+            nav a {
+                margin: 4px 6px;
+                font-size: 13px;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
+
+            .about-box,
+            .video-box,
+            .contact-card,
+            form {
+                padding: 20px 15px;
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body dir="rtl" id="bodyTag">
+
+    <!-- شريط التنقل بين صفحات الموقع + زر البونص -->
+    <nav>
+        <a href="index.html" style="padding: 0; margin-left: 10px;">
+            <img src="logo.png" width="38" height="38" alt="شعار منصة أفق"
+                style="border-radius: 50%; background-color: white;">
+        </a>
+        <!-- روابط الشريط بالعربية -->
+        <span id="nav-ar">
+            <a href="index.html">الرئيسية</a>
+            <a href="about.html">نبذة عن المنصة</a>
+            <a href="videos.html">الفيديوهات</a>
+            <a href="register.html">التسجيل</a>
+            <a href="contact.html">تواصل معنا</a>
+        </span>
+
+        <!-- روابط الشريط بالإنجليزية -->
+        <span id="nav-en" style="display: none;">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="videos.html">Videos</a>
+            <a href="register.html">Register</a>
+            <a href="contact.html">Contact Us</a>
+        </span>
+
+        <button id="lang-toggle" onclick="toggleLanguage()">English</button>
+    </nav>
+
+    <!-- ================= المحتوى العربي ================= -->
+    <div id="ar-section">
+
+        <div class="static-box">
+            <h2>أُفق</h2>
+            <p style="margin: 5px 0 0 0;">علمٌ نافع… وقيمٌ راسخة</p>
+        </div>
+
+        <div class="absolute-box">
+            هدية:أول درس مجاني
+        </div>
+
+        <div class="fixed-box">
+            <a href="register.html">سجّل طفلك الآن</a>
+        </div>
+
+        <!-- عنوان المنصة في المنتصف والشعار بحجم 200×200 مربوط برابط خارجي -->
+        <div style="text-align:center;">
+            <h1 id="main-title">منصة أُفق التعليمية</h1>
+        </div>
+        <br>
+
+        <div style="text-align:center;">
+            <a href="https://ofuq-links.netlify.app" target="_blank">
+                <img src="logo.png" alt="شعار منصة أفق" width="200" height="200">
+            </a>
+        </div>
+        <br>
+
+        <p>
+            للانتقال إلى موقع روابط المنصة اضغط
+            <a href="https://ofuq-links.netlify.app" target="_blank"> حلق في أفاق أُفق</a>
+        </p>
+
+        <h2>ما هي منصة أُفق؟</h2>
+        <p>
+            منصة تعليمية تُعنى بـ <b>تأسيس الأبناء علميًا وتربويًا</b>، حيث نجمع بين نور العلم وقيم العقيدة الراسخة.<br>
+            نقدم تعليمنا بأسلوب <strong>تفاعلي حديث</strong> يفهم نفسية الطفل ويُطمئن قلب الأهل، وبعيد تماماً عن
+            التلقين.
+        </p>
+
+        <p>
+            نهدف إلى تنمية <i>الثقة بالنفس</i> وحبّ التعلّم، وتكوين شخصية متوازنة تعتز بدينها وقيمها في بيئة آمنة
+            وداعمة.
+        </p>
+
+        <h3>المسارات التعليمية التي نقدمها</h3>
+        <strong>القرآن الكريم</strong>
+        <br>
+        <strong>اللغة العربية</strong>
+        <br>
+        <strong>العقيدة الإسلامية</strong>
+
+        <p><b><i>جدول الحصص الأسبوعية</i></b></p>
+        <br>
+
+        <p>الفئة العمرية المستهدفة: الأبناء من 5 إلى 12 سنة</p>
+        <p>
+            للانضمام إلى المنصة:
+            <a href="register.html">اضغط هنا للانتقال إلى صفحة التسجيل</a>
+        </p>
+
+        <!--b لجعل الخط عريض-->
+        <!--strong عنصر رئيسي مهم لكن بحاجة إلى سطر جديد في حال كان أكثر من معلومة -->
+        <!--br سطر جديد -->
+        <!--p معلومة أقل أهمية لكن تكون بسطر متفرد-->
+        <!--i لجعل الخط مائل-->
+
+        <p><b>أيام ومواعيد الحلقات</b></p>
+        <!-- قائمة مرقمة -->
+        <ol>
+            <li>السبت</li>
+            <li>الأحد</li>
+        </ol>
+
+        <!-- قائمة غير مرقمة بنوع دائرة مفرغة circle لميزات المنصة -->
+        <ul type="circle">
+            <li>عدد الأبطال والأميرات في المجموعة لا يزيد عن 6 فقط</li>
+            <li>متابعة فردية وحرص على جودة التعلّم</li>
+            <li>بيئة تفاعلية آمنة ومشجعة</li>
+        </ul>
+
+        <!-- قائمة غير مرقمة بنوع مربع square للقيم -->
+        <ul type="square">
+            <li>علمٌ نافع</li>
+            <li>قيمٌ راسخة</li>
+            <li>وولدٌ صالحٌ يدعو له</li>
+        </ul>
+
+        <hr>
+
+        <p>أوقات الدروس:
+            <br>
+            *درس القرآن الكريم 4 <sub>PM</sub>
+            <br>
+            *درس اللغة العربية 6 <sub>PM</sub>
+            <br>
+            *درس العقيدة الإسلامية 8 <sub>PM</sub>
+        </p>
+
+        <hr>
+
+        <p>المجموعات التعليمية:
+            <br>
+            الفئة الأولى (5 - 8 سنوات) <sup> 1ST </sup>
+            <br>
+            الفئة الثانية (9 - 12 سنة) <sup> 2ND </sup>
+        </p>
+
+        <h3>فيديو من احد دروس منصة أُفق</h3>
+        <video height="240" width="320" controls>
+            <source src="intro.mp4" type="video/mp4">
+        </video>
+
+        <br><br>
+
+        <audio controls>
+            <source src="sound.mp3.mpeg" type="audio/mpeg">
+        </audio>
+
+        <br><br>
+        <!-- جدول المواعيد وروابط البث المباشر (5 صفوف بيانات) -->
+        <table border="1" cellpadding="6">
+            <caption>جدول مواعيد منصة أفق</caption>
+            <tr>
+                <th>اليوم</th>
+                <th>الوقت</th>
+                <th>المادة</th>
+                <th>رابط الغرفة</th>
+            </tr>
+
+            <tr>
+                <td>السبت</td>
+                <td>16:00</td>
+                <td>القرآن الكريم</td>
+                <td>
+                    <a href="https://meet.google.com/new" target="_blank">
+                        <img src="meet.jpeg" alt="Google Meet" width="25" height="25">
+                    </a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>الأحد</td>
+                <td>17:30</td>
+                <td>اللغة العربية</td>
+                <td>
+                    <a href="https://zoom.us/join" target="_blank">
+                        <img src="zoom.jpeg" alt="Zoom" width="25" height="25">
+                    </a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>الأحد</td>
+                <td>19:00</td>
+                <td>العقيدة الإسلامية</td>
+                <td>
+                    <a href="https://t.me/telegram" target="_blank">
+                        <img src="telegram.jpeg" alt="Telegram" width="25" height="25">
+                    </a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>الاثنين</td>
+                <td>17:00</td>
+                <td>القاعدة النورانية</td>
+                <td>
+                    <a href="https://meet.google.com/new" target="_blank">
+                        <img src="meet.jpeg" alt="Google Meet" width="25" height="25">
+                    </a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>الأربعاء</td>
+                <td>18:00</td>
+                <td>القيم والأخلاق</td>
+                <td>
+                    <a href="https://zoom.us/join" target="_blank">
+                        <img src="zoom.jpeg" alt="Zoom" width="25" height="25">
+                    </a>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- ================المحتوى الإنجليزي  ================= -->
+    <div id="en-section" style="display: none;">
+
+        <div class="static-box">
+            <h2>Ufuq</h2>
+            <p style="margin: 5px 0 0 0;">Beneficial Knowledge… & Firm Values</p>
+        </div>
+
+        <div class="absolute-box">
+            A Gift: Your First Lesson Is Free!
+        </div>
+
+        <div class="fixed-box">
+            <a href="register.html">Register Your Child Now</a>
+        </div>
+
+        <div style="text-align:center;">
+            <h1 id="main-title-en">Ufuq Educational Platform</h1>
+        </div>
+        <br>
+
+        <div style="text-align:center;">
+            <a href="https://ofuq-links.netlify.app" target="_blank">
+                <img src="logo.png" alt="Ufuq Platform Logo" height="200" width="200">
+            </a>
+        </div>
+        <br>
+
+        <p>
+            To visit the platform's links page, click
+            <a href="https://ofuq-links.netlify.app" target="_blank">Soar in Ufuq Horizons</a>
+        </p>
+
+        <h2>What is Ufuq Platform?</h2>
+        <p>
+            An educational platform dedicated to <b>building children academically and morally</b>, combining knowledge
+            with authentic values.<br>
+            We offer our lessons in a <strong>modern interactive way</strong> that understands child psychology and
+            reassures parents, away from rote memorization.
+        </p>
+
+        <p>
+            We aim to develop <i>self-confidence</i> and love of learning, building a balanced personality proud of its
+            faith and values in a safe, supportive environment.
+        </p>
+
+        <h3>Our Educational Tracks</h3>
+        <strong>Holy Quran</strong><br>
+        <strong>Arabic Language</strong><br>
+        <strong>Islamic Creed & Values</strong>
+
+        <p><b><i>Weekly Class Schedule</i></b></p>
+        <p>Target Age Group: Children from 5 to 12 years old</p>
+        <p>
+            To join the platform:
+            <a href="register.html">Click here to go to the Registration Page</a>
+        </p>
+
+        <p><b>Session Days</b></p>
+        <ol>
+            <li>Saturday</li>
+            <li>Sunday</li>
+        </ol>
+
+        <ul type="circle">
+            <li>Maximum 6 students per group</li>
+            <li>Individual follow-up and quality learning</li>
+            <li>Safe and encouraging interactive environment</li>
+        </ul>
+
+        <ul type="square">
+            <li>Beneficial Knowledge</li>
+            <li>Firm Values</li>
+            <li>Righteous Upbringing</li>
+        </ul>
+
+        <hr>
+
+        <p>Class Times:<br>
+            *Holy Quran Class 4 <sub>PM</sub><br>
+            *Arabic Language Class 6 <sub>PM</sub><br>
+            *Islamic Values Class 8 <sub>PM</sub>
+        </p>
+
+        <hr>
+
+        <p>Educational Groups:<br>
+            First Group (5 - 8 years) <sup> 1ST </sup><br>
+            Second Group (9 - 12 years) <sup> 2ND </sup>
+        </p>
+
+        <h3>Sample Lesson Video from Ufuq Platform</h3>
+        <video height="240" width="320" controls>
+            <source src="intro.mp4" type="video/mp4">
+        </video>
+
+        <br><br>
+
+        <audio controls>
+            <source src="sound.mp3.mpeg" type="audio/mpeg">
+        </audio>
+
+        <br><br>
+
+        <table border="1" cellpadding="6">
+            <caption>Ufuq Platform Schedule</caption>
+            <tr>
+                <th>Day</th>
+                <th>Time</th>
+                <th>Subject</th>
+                <th>Room Link</th>
+            </tr>
+
+            <tr>
+                <td>Saturday</td>
+                <td>16:00</td>
+                <td>Holy Quran</td>
+                <td>
+                    <a href="https://meet.google.com/new" target="_blank">
+                        <img src="meet.jpeg" alt="Google Meet" width="25" height="25">
+                    </a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Sunday</td>
+                <td>17:30</td>
+                <td>Arabic Language</td>
+                <td>
+                    <a href="https://zoom.us/join" target="_blank">
+                        <img src="zoom.jpeg" alt="Zoom" width="25" height="25">
+                    </a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Sunday</td>
+                <td>19:00</td>
+                <td>Islamic Values</td>
+                <td>
+                    <a href="https://t.me/telegram" target="_blank">
+                        <img src="telegram.jpeg" alt="Telegram" width="25" height="25">
+                    </a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Monday</td>
+                <td>17:00</td>
+                <td>Al-Qaida Al-Noorania</td>
+                <td>
+                    <a href="https://meet.google.com/new" target="_blank">
+                        <img src="meet.jpeg" alt="Google Meet" width="25" height="25">
+                    </a>
+                </td>
+            </tr>
+
+            <tr>
+                <td>Wednesday</td>
+                <td>18:00</td>
+                <td>Ethics & Morals</td>
+                <td>
+                    <a href="https://zoom.us/join" target="_blank">
+                        <img src="zoom.jpeg" alt="Zoom" width="25" height="25">
+                    </a>
+                </td>
+            </tr>
+        </table>
+    </div>
+
+    <!-- تذييل الصفحة وحقوق الطبع والنشر -->
+    <footer>
+        <div id="footer-ar">
+            جميع الحقوق محفوظة © <span>2026</span> | <span>منصة أُفق التعليمية</span> — علمٌ نافع… وقيمٌ راسخة
+        </div>
+        <div id="footer-en" style="display: none;">
+            All Rights Reserved © <span>2026</span> | <span>Ofuq Educational Platform</span> — Beneficial Knowledge &
+            Firm Values
+        </div>
+    </footer>
+
+    <!-- كود التبديل بين العربية والإنجليزية للبونص -->
+    <script>
+        // دالة لتطبيق اللغة المختارة على الصفحة
+        function applyLanguage(lang) {
+            const arSection = document.getElementById('ar-section');
+            const enSection = document.getElementById('en-section');
+            const navAr = document.getElementById('nav-ar');
+            const navEn = document.getElementById('nav-en');
+            const footerAr = document.getElementById('footer-ar');
+            const footerEn = document.getElementById('footer-en');
+            const btn = document.getElementById('lang-toggle');
+
+            if (lang === 'en') {
+                arSection.style.display = 'none';
+                enSection.style.display = 'block';
+                navAr.style.display = 'none';
+                navEn.style.display = 'inline';
+                if (footerAr) footerAr.style.display = 'none';
+                if (footerEn) footerEn.style.display = 'block';
+                document.documentElement.dir = 'ltr';
+                document.documentElement.lang = 'en';
+                btn.textContent = 'عربي';
+            } else {
+                arSection.style.display = 'block';
+                enSection.style.display = 'none';
+                navAr.style.display = 'inline';
+                navEn.style.display = 'none';
+                if (footerAr) footerAr.style.display = 'block';
+                if (footerEn) footerEn.style.display = 'none';
+                document.documentElement.dir = 'rtl';
+                document.documentElement.lang = 'ar';
+                btn.textContent = 'English';
+            }
+        }
+
+        // دالة التبديل عند الضغط على الزر مع حفظ الاختيار
+        function toggleLanguage() {
+            const currentLang = localStorage.getItem('ufuqLang') || 'ar';
+            const newLang = (currentLang === 'ar') ? 'en' : 'ar';
+            localStorage.setItem('ufuqLang', newLang);
+            applyLanguage(newLang);
+        }
+
+        // تطبيق اللغة المحفوظة تلقائياً فور فتح أي صفحة
+        window.onload = function () {
+            const savedLang = localStorage.getItem('ufuqLang') || 'ar';
+            applyLanguage(savedLang);
+        };
+    </script>
+</body>
+
+</html>

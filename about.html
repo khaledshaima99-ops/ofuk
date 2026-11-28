@@ -1,0 +1,306 @@
+<!doctype html>
+<html lang="ar" id="htmlTag">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة أُفق - نبذة عن المنصة</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f0fa 100%);
+            color: #2c3e50;
+            line-height: 1.8;
+            padding: 0 25px 25px 25px;
+            margin: 0;
+        }
+
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: #0b4d75;
+            padding: 12px 10px;
+            margin: 0 -25px 20px -25px;
+            text-align: center;
+            border-radius: 0 0 12px 12px;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: #ffffff;
+            margin: 0 10px;
+            font-size: 14px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            color: #E8CD78;
+        }
+
+        #lang-toggle {
+            background-color: #fdf3d0;
+            color: #0b4d75;
+            border: 2px solid #E8CD78;
+            padding: 5px 14px;
+            border-radius: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+
+        .about-box {
+            background: #ffffff;
+            max-width: 750px;
+            margin: 25px auto;
+            padding: 30px 35px;
+            border-radius: 16px;
+            border-right: 6px solid #f39c12;
+            box-shadow: 0 10px 25px rgba(11, 77, 117, 0.08);
+        }
+
+        #en-section .about-box {
+            border-right: none;
+            border-left: 6px solid #f39c12;
+        }
+
+        h1 {
+            color: #0b4d75;
+            font-size: 26px;
+            text-align: center;
+        }
+
+        h2 {
+            color: #1a6d9e;
+            font-size: 20px;
+            margin-top: 20px;
+        }
+
+        ul {
+            background: #f8fbfe;
+            padding: 15px 35px;
+            border-radius: 10px;
+        }
+
+        li {
+            margin-bottom: 8px;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #b0d4ec, transparent);
+            margin: 25px 0;
+        }
+
+        /* تذييل الصفحة وحقوق الطبع والنشر */
+        footer {
+            background-color: #0b4d75;
+            color: #ffffff;
+            text-align: center;
+            padding: 15px 10px;
+            margin-top: 35px;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: #E8CD78;
+            font-weight: bold;
+        }
+
+        /* جعل الصور والفيديو والجداول مرنة على جميع الشاشات */
+        img,
+        video {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* تنسيقات خاصة بشاشة الهاتف (أقل من 600 بكسل) */
+        @media (max-width: 600px) {
+            body {
+                padding: 0 12px 20px 12px;
+            }
+
+            nav {
+                margin: 0 -12px 15px -12px;
+                padding: 10px 5px;
+            }
+
+            nav a {
+                margin: 4px 6px;
+                font-size: 13px;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
+
+            .about-box,
+            .video-box,
+            .contact-card,
+            form {
+                padding: 20px 15px;
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body dir="rtl">
+
+    <nav>
+        <span id="nav-ar">
+            <a href="index.html">الرئيسية</a>
+            <a href="about.html">نبذة عن المنصة</a>
+            <a href="videos.html">الفيديوهات</a>
+            <a href="register.html">التسجيل</a>
+            <a href="contact.html">تواصل معنا</a>
+        </span>
+
+        <span id="nav-en" style="display: none;">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="videos.html">Videos</a>
+            <a href="register.html">Register</a>
+            <a href="contact.html">Contact Us</a>
+        </span>
+
+        <button id="lang-toggle" onclick="toggleLanguage()">English</button>
+    </nav>
+
+    <!-- القسم العربي -->
+    <div id="ar-section" class="about-box">
+        <div style="text-align: center;">
+            <img src="logo.png.jpeg" alt="شعار منصة أفق" width="130" height="130" style="border-radius: 16px;">
+        </div>
+
+        <h1>نبذة عن منصة أُفق التعليمية</h1>
+
+        <h2>رؤيتنا ورسالتنا</h2>
+        <p>
+            <b>منصة أُفق</b> هي منصة تعليمية تفاعلية مباشرة مخصصة للأبناء من عمر <strong>5 إلى 12 سنة</strong>، تهدف إلى
+            بناء جيل يجمع بين <i>العلم النافع والقيم الراسخة</i> في بيئة تربوية آمنة وممتعة.
+        </p>
+
+        <hr>
+
+        <h2>ما الذي يميز منصة أُفق؟</h2>
+        <ul type="square">
+            <li>مجموعات صغيرة لا تتجاوز 6 طلاب لضمان المتابعة الفردية لكل طفل.</li>
+            <li>مناهج تفاعلية تجمع بين التأسيس الأكاديمي وغرس القيم والأخلاق.</li>
+            <li>استخدام الألعاب التعليمية التفاعلية والقصص الهادفة بعيداً عن التلقين.</li>
+            <li>تواصل مستمر وتقارير دورية لمتابعة تطور الأبناء مع أولياء الأمور.</li>
+        </ul>
+
+        <hr>
+
+        <p style="text-align: center;">
+            <a href="register.html" style="color: #0b4d75; font-weight: bold; text-decoration: none;">سجّل طفلك الآن
+                ←</a>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <a href="index.html" style="color: #0b4d75; font-weight: bold; text-decoration: none;">الرجوع إلى الصفحة
+                الرئيسية</a>
+        </p>
+    </div>
+
+    <!-- القسم الإنجليزي -->
+    <div id="en-section" class="about-box" style="display: none;">
+        <div style="text-align: center;">
+            <img src="logo.png.jpeg" alt="Ufuq Logo" width="130" height="130" style="border-radius: 16px;">
+        </div>
+
+        <h1>About Ufuq Educational Platform</h1>
+
+        <h2>Our Vision & Mission</h2>
+        <p>
+            <b>Ufuq Platform</b> is a live interactive educational platform for children aged <strong>5 to 12
+                years</strong>, aiming to build a generation that combines <i>beneficial knowledge and firm values</i>
+            in a safe and enjoyable learning environment.
+        </p>
+
+        <hr>
+
+        <h2>What Makes Ufuq Special?</h2>
+        <ul type="square">
+            <li>Small groups of no more than 6 students to ensure individual attention.</li>
+            <li>Interactive curricula combining academic foundation with moral values.</li>
+            <li>Using interactive educational games and meaningful stories instead of rote learning.</li>
+            <li>Continuous communication and periodic progress reports for parents.</li>
+        </ul>
+
+        <hr>
+
+        <p style="text-align: center;">
+            <a href="register.html" style="color: #0b4d75; font-weight: bold; text-decoration: none;">Register Your
+                Child Now →</a>
+            &nbsp;&nbsp;|&nbsp;&nbsp;
+            <a href="index.html" style="color: #0b4d75; font-weight: bold; text-decoration: none;">Back to Home Page</a>
+        </p>
+    </div>
+
+    <!-- تذييل الصفحة وحقوق الطبع والنشر -->
+    <footer>
+        <div id="footer-ar">
+            جميع الحقوق محفوظة © <span>2026</span> | <span>منصة أُفق التعليمية</span> — علمٌ نافع… وقيمٌ راسخة
+        </div>
+        <div id="footer-en" style="display: none;">
+            All Rights Reserved © <span>2026</span> | <span>Ofuq Educational Platform</span> — Beneficial Knowledge &
+            Firm Values
+        </div>
+    </footer>
+    <script>
+        // دالة لتطبيق اللغة المختارة على الصفحة
+        function applyLanguage(lang) {
+            const arSection = document.getElementById('ar-section');
+            const enSection = document.getElementById('en-section');
+            const navAr = document.getElementById('nav-ar');
+            const navEn = document.getElementById('nav-en');
+            const footerAr = document.getElementById('footer-ar');
+            const footerEn = document.getElementById('footer-en');
+            const btn = document.getElementById('lang-toggle');
+
+            if (lang === 'en') {
+                arSection.style.display = 'none';
+                enSection.style.display = 'block';
+                navAr.style.display = 'none';
+                navEn.style.display = 'inline';
+                if (footerAr) footerAr.style.display = 'none';
+                if (footerEn) footerEn.style.display = 'block';
+                document.documentElement.dir = 'ltr';
+                document.documentElement.lang = 'en';
+                btn.textContent = 'عربي';
+            } else {
+                arSection.style.display = 'block';
+                enSection.style.display = 'none';
+                navAr.style.display = 'inline';
+                navEn.style.display = 'none';
+                if (footerAr) footerAr.style.display = 'block';
+                if (footerEn) footerEn.style.display = 'none';
+                document.documentElement.dir = 'rtl';
+                document.documentElement.lang = 'ar';
+                btn.textContent = 'English';
+            }
+        }
+
+        // دالة التبديل عند الضغط على الزر مع حفظ الاختيار
+        function toggleLanguage() {
+            const currentLang = localStorage.getItem('ufuqLang') || 'ar';
+            const newLang = (currentLang === 'ar') ? 'en' : 'ar';
+            localStorage.setItem('ufuqLang', newLang);
+            applyLanguage(newLang);
+        }
+
+        // تطبيق اللغة المحفوظة تلقائياً فور فتح أي صفحة
+        window.onload = function () {
+            const savedLang = localStorage.getItem('ufuqLang') || 'ar';
+            applyLanguage(savedLang);
+        };
+    </script>
+
+</body>
+
+</html>

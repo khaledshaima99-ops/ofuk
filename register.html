@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="ar" id="htmlTag">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>منصة أُفق - استمارة التسجيل</title>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f0f7ff 0%, #e6f0fa 100%);
+            color: #2c3e50;
+            line-height: 1.8;
+            padding: 0 25px 25px 25px;
+            margin: 0;
+        }
+
+        /* شريط التنقل المثبت أعلى الصفحة */
+        nav {
+            position: sticky;
+            top: 0;
+            background-color: #0b4d75;
+            padding: 12px 10px;
+            margin: 0 -25px 20px -25px;
+            text-align: center;
+            border-radius: 0 0 12px 12px;
+            z-index: 1000;
+        }
+
+        nav a {
+            color: #ffffff;
+            margin: 0 10px;
+            font-size: 14px;
+            text-decoration: none;
+            font-weight: bold;
+            display: inline-block;
+        }
+
+        nav a:hover {
+            color: #E8CD78;
+            text-decoration: none;
+        }
+
+        #lang-toggle {
+            background-color: #fdf3d0;
+            color: #0b4d75;
+            border: 2px solid #E8CD78;
+            padding: 5px 14px;
+            border-radius: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-right: 15px;
+        }
+
+        h1 {
+            color: #0b4d75;
+            font-size: 26px;
+            margin-bottom: 10px;
+        }
+
+        /* صورة البانر العلوية */
+        img {
+            border-radius: 14px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+        }
+
+        /* تغليف النموذج في بطاقة بيضاء مرتفعة */
+        form {
+            background: #ffffff;
+            max-width: 500px;
+            margin: 0 auto;
+            padding: 30px 35px;
+            border-radius: 16px;
+            box-shadow: 0 10px 25px rgba(11, 77, 117, 0.08);
+        }
+
+        /* حقول الإدخال والقوائم المنسدلة */
+        input[type="text"],
+        input[type="tel"],
+        input[type="email"],
+        select {
+            width: 100%;
+            padding: 10px 14px;
+            margin-top: 6px;
+            margin-bottom: 15px;
+            border: 1.5px solid #d0e0ed;
+            border-radius: 8px;
+            box-sizing: border-box;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus,
+        input[type="tel"]:focus,
+        input[type="email"]:focus,
+        select:focus {
+            border-color: #1a6d9e;
+            box-shadow: 0 0 5px rgba(26, 109, 158, 0.2);
+        }
+
+        /* عناوين الحقول */
+        label {
+            font-weight: 600;
+            color: #34495e;
+        }
+
+        /* أزرار الراديو وصناديق الاختيار */
+        input[type="radio"],
+        input[type="checkbox"] {
+            accent-color: #0b4d75;
+            transform: scale(1.15);
+            margin-left: 6px;
+            cursor: pointer;
+        }
+
+        #en-section input[type="radio"],
+        #en-section input[type="checkbox"] {
+            margin-left: 0;
+            margin-right: 6px;
+        }
+
+        /* زر الإرسال */
+        input[type="submit"] {
+            width: 100%;
+            background: linear-gradient(to right, #0b4d75, #1a6d9e);
+            color: #ffffff;
+            border: none;
+            padding: 12px;
+            font-size: 16px;
+            font-weight: bold;
+            border-radius: 8px;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(11, 77, 117, 0.25);
+            transition: opacity 0.3s ease, transform 0.2s ease;
+            margin-top: 15px;
+        }
+
+        input[type="submit"]:hover {
+            opacity: 0.92;
+            transform: translateY(-2px);
+        }
+
+        /* روابط التنقل */
+        a {
+            color: #0b4d75;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        a:hover {
+            text-decoration: underline;
+        }
+
+        hr {
+            border: none;
+            height: 2px;
+            background: linear-gradient(to right, transparent, #b0d4ec, transparent);
+            margin: 25px 0;
+        }
+
+        /* تذييل الصفحة وحقوق الطبع والنشر */
+        footer {
+            background-color: #0b4d75;
+            color: #ffffff;
+            text-align: center;
+            padding: 15px 10px;
+            margin-top: 35px;
+            border-radius: 12px;
+            font-size: 14px;
+        }
+
+        footer span {
+            color: #E8CD78;
+            font-weight: bold;
+        }
+
+        /* جعل الصور والفيديو والجداول مرنة على جميع الشاشات */
+        img,
+        video {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* تنسيقات خاصة بشاشة الهاتف (أقل من 600 بكسل) */
+        @media (max-width: 600px) {
+            body {
+                padding: 0 12px 20px 12px;
+            }
+
+            nav {
+                margin: 0 -12px 15px -12px;
+                padding: 10px 5px;
+            }
+
+            nav a {
+                margin: 4px 6px;
+                font-size: 13px;
+            }
+
+            h1 {
+                font-size: 21px;
+            }
+
+            .about-box,
+            .video-box,
+            .contact-card,
+            form {
+                padding: 20px 15px;
+                width: 100%;
+                box-sizing: border-box;
+            }
+        }
+    </style>
+</head>
+
+<body dir="rtl">
+
+    <!-- شريط التنقل الموحد -->
+    <nav>
+        <span id="nav-ar">
+            <a href="index.html">الرئيسية</a>
+            <a href="about.html">نبذة عن المنصة</a>
+            <a href="videos.html">الفيديوهات</a>
+            <a href="register.html">التسجيل</a>
+            <a href="contact.html">تواصل معنا</a>
+        </span>
+
+        <span id="nav-en" style="display: none;">
+            <a href="index.html">Home</a>
+            <a href="about.html">About Us</a>
+            <a href="videos.html">Videos</a>
+            <a href="register.html">Register</a>
+            <a href="contact.html">Contact Us</a>
+        </span>
+
+        <button id="lang-toggle" onclick="toggleLanguage()">English</button>
+    </nav>
+
+    <!-- ================= القسم العربي ================= -->
+    <div id="ar-section">
+        <div style="text-align:center;">
+            <img src="ofuq-banner.jpeg" alt="منصة أفق - لغتي، قيمي، هويتي" width="220" height="120">
+            <br><br>
+            <h1>استمارة التسجيل في منصة أُفق</h1>
+        </div>
+
+        <hr>
+
+        <form action="https://ofuq26-prog.github.io" method="get">
+
+            <label for="name">اسم البطل / الأميرة:</label>
+            <input type="text" id="name" name="name" required>
+            <br><br>
+
+            <label for="mobile">رقم هاتف ولي الأمر (واتساب):</label>
+            <input type="tel" id="mobile" name="mobile" required>
+            <br><br>
+
+            <label for="E-mail">البريد الإلكتروني:</label>
+            <input type="email" id="E-mail" name="E-mail" required>
+            <br>
+
+            <p><b>الجنس</b></p>
+            <input type="radio" id="Man" name="gender" value="male">
+            <label for="Man">بطل (ذكر)</label>
+            <br>
+            <input type="radio" id="Woman" name="gender" value="female">
+            <label for="Woman">أميرة (أنثى)</label>
+            <br>
+
+            <p><b>اختر المواد المراد التسجيل فيها</b></p>
+            <input type="checkbox" id="quran" name="quran">
+            <label for="quran">القرآن الكريم</label>
+            <br>
+            <input type="checkbox" id="arabic" name="arabic">
+            <label for="arabic">اللغة العربية</label>
+            <br>
+            <input type="checkbox" id="aqeedah" name="aqeedah">
+            <label for="aqeedah">العقيدة الإسلامية</label>
+            <br>
+
+            <p>
+                <label for="Age"><b>الفئة العمرية:</b></label>
+                <select id="Age" name="Age">
+                    <option value="5-7">من 5 إلى 7 سنوات</option>
+                    <option value="8-10">من 8 إلى 10 سنوات</option>
+                    <option value="11-12">من 11 إلى 12 سنة</option>
+                </select>
+            </p>
+
+            <input type="submit" value="تأكيد حجز المقعد">
+        </form>
+
+        <hr>
+
+        <p style="text-align: center;">
+            <a href="index.html">← الرجوع إلى الصفحة الرئيسية</a>
+        </p>
+    </div>
+
+    <!-- ================= القسم الإنجليزي ================= -->
+    <div id="en-section" style="display: none;">
+        <div style="text-align:center;">
+            <img src="ofuq-banner.jpeg" alt="Ufuq Platform Banner" width="220" height="120">
+            <br><br>
+            <h1>Ufuq Platform Registration Form</h1>
+        </div>
+
+        <hr>
+
+        <form action="https://ofuq26-prog.github.io" method="get">
+
+            <label for="name-en">Student's Full Name:</label>
+            <input type="text" id="name-en" name="name" required>
+            <br><br>
+
+            <label for="mobile-en">Parent's Phone Number (WhatsApp):</label>
+            <input type="tel" id="mobile-en" name="mobile" required>
+            <br><br>
+
+            <label for="E-mail-en">Email Address:</label>
+            <input type="email" id="E-mail-en" name="E-mail" required>
+            <br>
+
+            <p><b>Gender</b></p>
+            <input type="radio" id="Man-en" name="gender" value="male">
+            <label for="Man-en">Boy (Hero)</label>
+            <br>
+            <input type="radio" id="Woman-en" name="gender" value="female">
+            <label for="Woman-en">Girl (Princess)</label>
+            <br>
+
+            <p><b>Select Subjects to Enroll In</b></p>
+            <input type="checkbox" id="quran-en" name="quran">
+            <label for="quran-en">Holy Quran</label>
+            <br>
+            <input type="checkbox" id="arabic-en" name="arabic">
+            <label for="arabic-en">Arabic Language</label>
+            <br>
+            <input type="checkbox" id="aqeedah-en" name="aqeedah">
+            <label for="aqeedah-en">Islamic Values & Creed</label>
+            <br>
+
+            <p>
+                <label for="Age-en"><b>Age Group:</b></label>
+                <select id="Age-en" name="Age">
+                    <option value="5-7">5 to 7 Years Old</option>
+                    <option value="8-10">8 to 10 Years Old</option>
+                    <option value="11-12">11 to 12 Years Old</option>
+                </select>
+            </p>
+
+            <input type="submit" value="Confirm Seat Reservation">
+        </form>
+
+        <hr>
+
+        <p style="text-align: center;">
+            <a href="index.html">→ Back to Home Page</a>
+        </p>
+    </div>
+
+    <!-- تذييل الصفحة وحقوق الطبع والنشر -->
+    <footer>
+        <div id="footer-ar">
+            جميع الحقوق محفوظة © <span>2026</span> | <span>منصة أُفق التعليمية</span> — علمٌ نافع… وقيمٌ راسخة
+        </div>
+        <div id="footer-en" style="display: none;">
+            All Rights Reserved © <span>2026</span> | <span>Ufuq Educational Platform</span> — Beneficial Knowledge &
+            Firm Values
+        </div>
+    </footer>
+    <script>
+        // دالة لتطبيق اللغة المختارة على الصفحة
+        function applyLanguage(lang) {
+            const arSection = document.getElementById('ar-section');
+            const enSection = document.getElementById('en-section');
+            const navAr = document.getElementById('nav-ar');
+            const navEn = document.getElementById('nav-en');
+            const footerAr = document.getElementById('footer-ar');
+            const footerEn = document.getElementById('footer-en');
+            const btn = document.getElementById('lang-toggle');
+
+            if (lang === 'en') {
+                arSection.style.display = 'none';
+                enSection.style.display = 'block';
+                navAr.style.display = 'none';
+                navEn.style.display = 'inline';
+                if (footerAr) footerAr.style.display = 'none';
+                if (footerEn) footerEn.style.display = 'block';
+                document.documentElement.dir = 'ltr';
+                document.documentElement.lang = 'en';
+                btn.textContent = 'عربي';
+            } else {
+                arSection.style.display = 'block';
+                enSection.style.display = 'none';
+                navAr.style.display = 'inline';
+                navEn.style.display = 'none';
+                if (footerAr) footerAr.style.display = 'block';
+                if (footerEn) footerEn.style.display = 'none';
+                document.documentElement.dir = 'rtl';
+                document.documentElement.lang = 'ar';
+                btn.textContent = 'English';
+            }
+        }
+
+        // دالة التبديل عند الضغط على الزر مع حفظ الاختيار
+        function toggleLanguage() {
+            const currentLang = localStorage.getItem('ufuqLang') || 'ar';
+            const newLang = (currentLang === 'ar') ? 'en' : 'ar';
+            localStorage.setItem('ufuqLang', newLang);
+            applyLanguage(newLang);
+        }
+
+        // تطبيق اللغة المحفوظة تلقائياً فور فتح أي صفحة
+        window.onload = function () {
+            const savedLang = localStorage.getItem('ufuqLang') || 'ar';
+            applyLanguage(savedLang);
+        };
+    </script>
+
+</body>
+
+</html>
